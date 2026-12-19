@@ -130,7 +130,8 @@ main { display: block; }
 .card.tight { padding: var(--s4); }
 .grid { display: grid; gap: var(--s4); }
 .g2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.card > .btn { white-space: nowrap; }
 .g4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
 @supports (corner-shape: squircle) { .card, .btn, .chip, .callout, dialog { corner-shape: squircle; } }
 
@@ -178,9 +179,10 @@ textarea { min-height: 110px; resize: vertical; }
 
 /* Hero */
 .hero { display: grid; gap: var(--s6); align-items: center; }
-@media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 1fr; } }
+.hero figure { min-width: 0; }
 .hero h1 { max-width: 16ch; }
-.flow { width: 100%; height: auto; }
+.flow { display: block; width: 100%; max-width: 880px; height: auto; margin: 0 auto; }
+.flow.vertical { max-width: 400px; }
 .flow .stop rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
 .flow .stop text { fill: var(--text); font: 600 14px var(--font); }
 .flow .stop .sub { fill: var(--text-2); font: 400 12px var(--font); }
@@ -228,7 +230,9 @@ textarea { min-height: 110px; resize: vertical; }
 .mcard footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .mcard footer .btn { padding: 0 var(--s4); }
 .tray { position: sticky; bottom: var(--s4); z-index: 15; margin-top: var(--s4); display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
-@media (max-width: 599.98px) { .tray { bottom: calc(var(--bar) + var(--s3)); } }
+.tray .tray-msg { flex: 1 1 auto; min-width: 0; }
+.tray .btnrow { flex-wrap: nowrap; gap: var(--s2); }
+@media (max-width: 599.98px) { .tray { bottom: calc(var(--bar) + var(--s3)); padding: var(--s2) var(--s3); gap: var(--s2); } .tray .tray-msg { font-size: 0.875rem; } .tray .btn { padding: 0 var(--s3); } }
 
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -237,7 +241,14 @@ th { font-size: 0.8rem; color: var(--text-2); font-weight: 700; }
 .tablewrap table { min-width: 560px; }
 .tablewrap table.cmp { min-width: 0; table-layout: fixed; }
 .tablewrap table.cmp th:first-child { width: 30%; }
-@media (max-width: 599.98px) { .tablewrap table.cmp { font-size: 0.84rem; } .tablewrap table.cmp th, .tablewrap table.cmp td { padding: var(--s2); overflow-wrap: anywhere; } }
+@media (max-width: 599.98px) {
+  .tablewrap table.cmp { font-size: 0.86rem; }
+  .tablewrap table.cmp thead, .tablewrap table.cmp tbody { display: block; }
+  .tablewrap table.cmp tr { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .tablewrap table.cmp th, .tablewrap table.cmp td { padding: var(--s2); border-bottom: 0; overflow-wrap: break-word; }
+  .tablewrap table.cmp thead th:first-child { display: none; }
+  .tablewrap table.cmp tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
+}
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Dialog (side sheet on wide, full sheet on compact) */
@@ -316,6 +327,12 @@ pre.code { margin: 0; background: var(--code-bg); color: var(--code-text); borde
 .pattern .kind { font-size: 0.75rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.05em; }
 .pattern .use { margin-top: var(--s3); }
 .sysmap { width: 100%; height: auto; }
+.mapnarrow { display: none; }
+@media (max-width: 599.98px) { .mapwide { display: none; } .mapnarrow { display: block; } }
+.maplist { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s2); }
+.mapitem { display: grid; gap: 2px; width: 100%; min-height: 44px; text-align: left; padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.mapitem[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--on-accent-soft); }
+.mapitem[aria-pressed="true"] .muted { color: inherit; }
 .sysmap .edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
 .sysmap .elbl { fill: var(--text-2); font: 500 11px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .sysmap .node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }

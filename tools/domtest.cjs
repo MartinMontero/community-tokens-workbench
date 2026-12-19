@@ -60,6 +60,7 @@ async function axe(label) {
   const tray = d.querySelector(".tray"); expect(!tray.hidden && tray.textContent.includes("2 machines"), "machines: compare tray shows 2");
   [...tray.querySelectorAll("button")].find(b => b.textContent === "Compare").click();
   expect(d.querySelector("#sheet").open && d.querySelectorAll("#sheet-body tbody tr").length === 14, "machines: compare sheet with 14 rows");
+  expect(d.querySelector("#sheet-body table.cmp").getAttribute("role") === "table" && d.querySelector("#sheet-body table.cmp").style.getPropertyValue("--n") === "2", "machines: compare table keeps table roles and knows its column count");
   await axe("machines + compare sheet");
   d.querySelector("#sheet").close();
   [...d.querySelectorAll("#m-grid .mcard button")].find(b => b.textContent === "Details").click(); await tick();
@@ -177,6 +178,15 @@ async function axe(label) {
   const css = fs.readFileSync(path.join(pub, "app.css"), "utf8");
   expect(/\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(css), "css: hidden attribute always hides");
   expect(css.includes("html:has(.subnav)") && css.includes("html:has(.tray:not([hidden]))"), "css: scroll room for section bar and compare bar");
+  // Regression checks for the five layout issues found in the recheck of 19 Dec 2026
+  await nav("#/learn");
+  expect(d.querySelectorAll(".maplist .mapitem").length === 9, "learn: phone list of the map has 9 parts");
+  d.querySelectorAll(".maplist .mapitem")[1].click(); await tick();
+  expect(d.querySelectorAll(".maplist .mapitem")[1].getAttribute("aria-pressed") === "true", "learn: tapping a part in the phone list shows it");
+  expect(/\.g3 \{ grid-template-columns: repeat\(auto-fit/.test(css) && css.includes(".card > .btn { white-space: nowrap; }"), "css: three cards share a row and card buttons stay on one line");
+  expect(css.includes("grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr))") && !/table\.cmp[^}]*overflow-wrap: anywhere/.test(css), "css: phone compare table stacks labels and does not break inside words");
+  expect(css.includes(".tray .btnrow { flex-wrap: nowrap;"), "css: compare bar buttons stay on one row");
+  expect(css.includes(".flow.vertical { max-width: 400px; }"), "css: start drawing switches to the tall layout below 900 px");
   console.log(`\n${fails.length ? fails.length + " FAILED" : "ALL PASSED"}`);
   process.exit(fails.length ? 1 : 0);
 })();

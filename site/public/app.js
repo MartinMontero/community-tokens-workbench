@@ -142,7 +142,7 @@
     const flowHost = h("div", {});
     const drawFlow = () => flowHost.replaceChildren(flowSVG(detail));
     drawFlow();
-    const mq = matchMedia("(max-width: 599.98px)"); mq.addEventListener?.("change", drawFlow);
+    const mq = matchMedia("(max-width: 899.98px)"); mq.addEventListener?.("change", drawFlow);
 
     v.append(
       h("section", { class: "hero" },
@@ -191,7 +191,7 @@
   const stat = (b, label) => h("div", { class: "stat" }, h("b", {}, b), h("span", {}, label));
 
   function flowSVG(detail) {
-    const narrow = matchMedia("(max-width: 599.98px)").matches;
+    const narrow = matchMedia("(max-width: 899.98px)").matches;
     const stops = [
       { id: "you", t: "You", sub: "key + request", ico: "M10 8h16v24H10zM15 28h6", body: "You send a request with your free key: from the Messenger, from Try it on the dashboard, or from code that speaks the OpenAI format." },
       { id: "gw", t: "Gateway", sub: "checks key, limits", ico: "M8 14h20M8 22h20M12 10v16M24 10v16", body: "The Vancouver Community Gateway checks your key and its limits (120 calls a minute, 10,000 a day), then passes the call down the connection the volunteer's computer opened." },
@@ -200,7 +200,7 @@
     ];
     const W = narrow ? 340 : 810, H = narrow ? 470 : 250, bw = narrow ? 176 : 180, bh = 64;
     const pos = stops.map((_, i) => narrow ? { x: 82, y: 20 + i * 112 } : { x: 6 + i * 206, y: 96 });
-    const svg = s("svg", { class: "flow", viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "How one request travels: you, the gateway, the volunteer's box, and the engine. Each stop is a button." });
+    const svg = s("svg", { class: "flow" + (narrow ? " vertical" : ""), viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "How one request travels: you, the gateway, the volunteer's box, and the engine. Each stop is a button." });
     const d = narrow
       ? stops.slice(1).map((_, i) => `M${pos[i].x + bw / 2} ${pos[i].y + bh} V${pos[i + 1].y}`).join(" ")
       : stops.slice(1).map((_, i) => `M${pos[i].x + bw} ${pos[i].y + bh / 2} H${pos[i + 1].x}`).join(" ");
@@ -267,7 +267,7 @@
     const drawTray = () => {
       const n = state.compare.size;
       tray.hidden = n === 0;
-      tray.replaceChildren(h("span", {}, n === 1 ? "1 machine picked. Pick one or two more to compare." : `${n} machines picked.`),
+      tray.replaceChildren(h("span", { class: "tray-msg" }, n === 1 ? "1 picked. Pick 1 or 2 more." : `${n} machines picked.`),
         h("span", { class: "btnrow" }, h("button", { type: "button", class: "btn text", onclick: () => { state.compare.clear(); apply(); } }, "Clear"),
           h("button", { type: "button", class: "btn primary", disabled: n < 2, onclick: openCompare }, "Compare")));
     };
@@ -390,9 +390,9 @@
       ["Hours online", b => `${b.hours} h`], ["Vouched by", b => String(b.vouchedBy.length)], ["Founding Hero", b => `#${b.hero}`]
     ];
     openSheet("Compare machines", [
-      h("div", { class: "tablewrap" }, h("table", { class: "cmp" },
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Property")), boxes.map(b => h("th", { scope: "col" }, b.name)))),
-        h("tbody", {}, rows.map(([k, f]) => h("tr", {}, h("th", { scope: "row" }, k), boxes.map(b => h("td", {}, f(b)))))))),
+      h("div", { class: "tablewrap" }, h("table", { class: "cmp", role: "table", style: `--n:${boxes.length}` },
+        h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, h("th", { scope: "col", role: "columnheader" }, h("span", { class: "sr-only" }, "Property")), boxes.map(b => h("th", { scope: "col", role: "columnheader" }, b.name)))),
+        h("tbody", { role: "rowgroup" }, rows.map(([k, f]) => h("tr", { role: "row" }, h("th", { scope: "row", role: "rowheader" }, k), boxes.map(b => h("td", { role: "cell" }, f(b)))))))),
       h("p", { class: "small muted" }, `As read on ${D.read.label}.`)]);
   }
 
@@ -823,6 +823,13 @@
       const A = N[a], B = N[b]; const [x1, y1] = edgePt(A, B), [x2, y2] = edgePt(B, A);
       const vert = Math.abs(x2 - x1) < Math.abs(y2 - y1); svg.append(s("line", { class: "edge", x1, y1, x2, y2, "marker-end": "url(#arr)" }), s("text", { class: "elbl", x: (x1 + x2) / 2 + (vert ? 8 : 0), y: (y1 + y2) / 2 + (vert ? 4 : -7), "text-anchor": vert ? "start" : "middle" }, l));
     });
+    const outs = id => S.edges.filter(e => e[0] === id).map(([, b, l]) => `${l} → ${N[b].label}`);
+    const listHost = h("ul", { class: "maplist", role: "list" }, S.nodes.map(n => {
+      const b = h("button", { type: "button", class: "mapitem", "aria-pressed": "false" }, h("b", {}, n.label), h("span", { class: "small muted" }, n.sub),
+        outs(n.id).length ? h("span", { class: "small" }, outs(n.id).join(" · ")) : null);
+      b.addEventListener("click", () => { $$(".mapitem", listHost).forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); detail.replaceChildren(h("p", {}, h("b", {}, n.label + ". "), n.body)); });
+      return h("li", {}, b);
+    }));
     S.nodes.forEach(n => {
       const g = s("g", { class: "node", role: "button", tabindex: "0", "aria-pressed": "false", "aria-label": `${n.label}: ${n.sub}` });
       g.append(s("rect", { x: n.x, y: n.y, width: bw, height: bh, rx: 12 }), s("text", { x: n.x + 12, y: n.y + 23 }, n.label), s("text", { class: "sub", x: n.x + 12, y: n.y + 41 }, n.sub));
@@ -832,7 +839,7 @@
     });
     return sec("system", "The system as a map",
       h("p", { class: "muted" }, "Who does what, and what flows between them. Arrows show the direction of each flow."),
-      h("div", { class: "card", style: "overflow-x:auto" }, h("div", { style: "min-width:760px" }, svg)), detail,
+      h("div", { class: "card mapwide", style: "overflow-x:auto" }, h("div", { style: "min-width:760px" }, svg)), h("div", { class: "mapnarrow" }, h("p", { class: "small muted" }, "Each part, with the arrows that leave it."), listHost), detail,
       h("h3", { style: "margin-top:24px" }, "The loops that keep it going, or hold it back"),
       h("div", { class: "loops" }, S.loops.map(l => h("div", { class: "card tight loop" }, h("b", {}, `${l.id} · ${l.name}`), h("span", { class: "small muted" }, l.kind === "reinforcing" ? "Reinforcing: grows on itself" : "Balancing: limits growth"), h("p", { class: "small", style: "margin:8px 0 0" }, l.text)))),
       h("p", { class: "small muted", style: "margin-top:12px" }, inferred(), " The loops are this guide's systems reading of the parts described on the source pages."),
