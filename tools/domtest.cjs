@@ -188,6 +188,8 @@ async function axe(label) {
   await nav("#/machines");
   expect(d.querySelector("table.stack") && [...d.querySelectorAll("table.stack td")].every(td => td.dataset.label), "machines: models table cells carry labels for the phone layout");
   expect(css.includes(".facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: break-word;") && css.includes(".tablewrap table.cmp tbody th:first-child { grid-column: 1 / -1; width: auto;"), "css: chip names and compare labels do not break inside words");
+  expect(css.includes(".facts { display: flex; flex-wrap: wrap;") && css.includes(".facts > div { flex: 1 1 auto; }"), "css: machine card facts fill their rows with no empty gap");
+  expect(fs.readFileSync(path.join(pub, "app.js"), "utf8").includes("keepClear(b.parentElement)"), "learn: opening a part on a phone keeps it clear of the bottom bar");
   expect(/\.g3 \{ grid-template-columns: repeat\(auto-fit/.test(css) && css.includes(".card > .btn { white-space: nowrap; }"), "css: three cards share a row and card buttons stay on one line");
   expect(css.includes("grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr))") && !/table\.cmp[^}]*overflow-wrap: anywhere/.test(css), "css: phone compare table stacks labels and does not break inside words");
   expect(css.includes(".tray .btnrow { flex-wrap: nowrap;"), "css: compare bar buttons stay on one row");

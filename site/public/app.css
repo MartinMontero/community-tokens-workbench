@@ -222,7 +222,8 @@ textarea { min-height: 110px; resize: vertical; }
 .mcard header { display: flex; justify-content: space-between; align-items: start; gap: var(--s2); }
 .mcard h3 { margin: 0; }
 .mcard .id { font-size: 0.85rem; color: var(--text-2); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--s2); margin: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; }
+.facts > div { flex: 1 1 auto; }
 .facts div { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s2) var(--s3); min-width: 0; }
 .facts dt { font-size: 0.72rem; color: var(--text-2); font-weight: 600; }
 .facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: break-word; font-size: 0.95rem; }

@@ -109,6 +109,9 @@
   function keepFocusClear(e) {
     const el = e.target;
     if (!(el instanceof Element) || el.closest("#sheet, .appbar, .nav, .tray, .subnav, .skip") || el.id === "main") return;
+    keepClear(el);
+  }
+  function keepClear(el) {
     requestAnimationFrame(() => {
       const r = el.getBoundingClientRect(); if (!r.height) return;
       let top = 0, bottom = innerHeight;
@@ -832,7 +835,7 @@
         const open = b.getAttribute("aria-expanded") !== "true";
         $$(".mapitem", listHost).forEach(x => x.setAttribute("aria-expanded", "false")); $$(".mapbody", listHost).forEach(x => { x.hidden = true; });
         b.setAttribute("aria-expanded", String(open)); body.hidden = !open;
-        if (open) detail.replaceChildren(h("p", {}, h("b", {}, n.label + ". "), n.body));
+        if (open) { detail.replaceChildren(h("p", {}, h("b", {}, n.label + ". "), n.body)); keepClear(b.parentElement); }
       });
       return h("li", {}, b, body);
     }));
