@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community Tokens Workbench — an independent guide</title>
+<meta name="description" content="An independent, plain-language guide and workbench for the shared AI computers on communitytokens.org: what each machine can do, which one fits your job, and how to use or share one.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a6a4e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Community Tokens Workbench","description":"An independent guide and workbench for the volunteer AI computers on communitytokens.org.","applicationCategory":"ReferenceApplication","isAccessibleForFree":true,"about":{"@type":"WebSite","url":"https://communitytokens.org/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-machines" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-workbench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 8.3 10.5 15M15.7 8.3 13.5 15M8.5 7h7" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-on" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="currentColor"/></symbol>
+    <symbol id="i-off" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="appbar">
+  <a class="brand" href="#/start" aria-label="Community Tokens Workbench, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a6a4e"/><path d="M9 21.5 16 10l7 11.5z" fill="none" stroke="#d5eee3" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="10" r="3" fill="#ffffff"/><circle cx="9" cy="21.5" r="3" fill="#ffffff"/><circle cx="23" cy="21.5" r="3" fill="#ffffff"/></svg>
+    <span><b>Community Tokens Workbench</b><span>An independent guide to shared AI computers</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="iconbtn" id="theme" type="button" aria-label="Theme: match system"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+</header>
+
+<nav class="nav" aria-label="Main">
+  <ul>
+    <li><a href="#/start" data-view="start"><span class="pill"><svg aria-hidden="true"><use href="#i-start"/></svg></span>Start</a></li>
+    <li><a href="#/machines" data-view="machines"><span class="pill"><svg aria-hidden="true"><use href="#i-machines"/></svg></span>Machines</a></li>
+    <li><a href="#/workbench" data-view="workbench"><span class="pill"><svg aria-hidden="true"><use href="#i-workbench"/></svg></span>Workbench</a></li>
+    <li><a href="#/share" data-view="share"><span class="pill"><svg aria-hidden="true"><use href="#i-share"/></svg></span>Share</a></li>
+    <li><a href="#/learn" data-view="learn"><span class="pill"><svg aria-hidden="true"><use href="#i-learn"/></svg></span>Learn</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="view" id="view"><p class="empty">Loading the guide…</p></div>
+  <noscript><div class="view"><p>This guide needs JavaScript to filter and build requests. Everything it describes is on <a href="https://communitytokens.org/">communitytokens.org</a>.</p></div></noscript>
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <p><b>Independent guide.</b> Not made by, or an official page of, Community Tokens or the Economy of Wisdom Foundation. Facts were read from the public pages of <a href="https://communitytokens.org/">communitytokens.org</a> and its <a href="https://github.com/economyofwisdom/communitytokens.org">source repository</a> on <span id="readlabel">19 December 2026</span>. Live status changes every few seconds: check the <a href="https://communitytokens.org/dashboard">dashboard</a> before you rely on a machine.</p>
+    <p>This guide uses no Community Tokens artwork; its drawings are original. It makes no requests to any other site and keeps your plan only in this browser.</p>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head"><h2 id="sheet-title">Details</h2><button class="iconbtn" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

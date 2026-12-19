@@ -1,0 +1,795 @@
+{
+ "jobs": [
+  {
+   "id": "chat",
+   "title": "Ask, draft and rewrite",
+   "plain": "Questions, summaries, emails, plans, translations.",
+   "caps": [
+    "text"
+   ],
+   "endpoint": "chat",
+   "start": "messenger",
+   "how": "Open the Messenger, paste your key, keep the box set to Community Pool (auto) and pick the Creative, Engineering, Coding or Research Assistant. The pool picks an online box for you, so a box going offline does not stop you.",
+   "tip": "Small models (4B to 9B) answer quickly and do most of the network's work. Use the 56.8B model on Sev's MacBook when the answer needs more reasoning."
+  },
+  {
+   "id": "long",
+   "title": "Work with a long document",
+   "plain": "Read a report, a transcript or a long thread in one go.",
+   "caps": [
+    "text"
+   ],
+   "minContext": 16384,
+   "endpoint": "chat",
+   "start": "box",
+   "how": "Pick a box by its context length: the amount of text it can hold at once. Sev's MacBook serves 65,536 tokens (roughly 50,000 words), warden serves 262,144, dread-pirate-roberts 16,384. Pin that box in the Messenger or call its address.",
+   "tip": "Two boxes list 262,144 as the model maximum rather than what they serve. Our reading: on an 8 or 16 GB machine the box may hold far less in practice, so split long text if answers stop short.",
+   "inferredTip": true
+  },
+  {
+   "id": "code",
+   "title": "Write or fix code",
+   "plain": "Scripts, small apps, explaining an error.",
+   "caps": [
+    "text"
+   ],
+   "endpoint": "chat",
+   "start": "messenger",
+   "how": "Use the Coding Assistant in the Messenger. The showcase's code work ran on Sev's MacBook: qwen4-64k:latest, the largest model on the network, for the icon library, and qwen3.5:4b for the photo catalogue.",
+   "tip": "Do not paste passwords, keys or private code: the volunteer's computer can read what you send."
+  },
+  {
+   "id": "tools",
+   "title": "Let a model use tools",
+   "plain": "Agents that look things up or call other tools (MCP).",
+   "caps": [
+    "text"
+   ],
+   "needsTools": true,
+   "endpoint": "chat",
+   "start": "box",
+   "how": "Sev's MacBook is the only box whose capabilities list tools. The gateway also offers MCP at /mcp: seven read-only directory tools for anyone, and approved community tools for a vouched key.",
+   "tip": "Community tools run on an Execution Node, whose operator can read and keep the arguments and results and can change the results. Treat tool results as unverified."
+  },
+  {
+   "id": "photos",
+   "title": "Describe or read photos",
+   "plain": "Captions, reading text in a picture (OCR), cataloguing an archive.",
+   "caps": [
+    "text"
+   ],
+   "vision": true,
+   "endpoint": "chat",
+   "start": "messenger",
+   "how": "In the Messenger, use the Photo button or paste a photo. The showcase ran vision and text recognition with qwen3.5:4b on Sev's MacBook, APR and Sev's Mac Mini, and warden's stack lists Qwen4 vision.",
+   "tip": "No live sticker says \"vision\". This job is matched from showcase evidence, so a box may not take photos through every route. The CommunityChronicles archive warns that names and dates read from photos may be wrong.",
+   "inferredTip": true
+  },
+  {
+   "id": "images",
+   "title": "Make a picture",
+   "plain": "Illustrations, icons, mock-ups from a description.",
+   "caps": [
+    "images"
+   ],
+   "endpoint": "images",
+   "start": "messenger",
+   "how": "In the Messenger, type \"create image\" with your description, or press Image. KK’s MacBook (z-image-turbo) has made 99 images; warden runs Qwen-Image 2.1 Turbo.",
+   "tip": "Each image is counted as 1,500 equivalent tokens on the ledger."
+  },
+  {
+   "id": "speech",
+   "title": "Read text aloud",
+   "plain": "Turn writing into spoken audio.",
+   "caps": [
+    "speech"
+   ],
+   "endpoint": "speech",
+   "start": "messenger",
+   "how": "In the Messenger, use the Speech mode. The M2 box runs kokoro, a text-to-speech model; dread-pirate-roberts and ConfiDunce also list speech.",
+   "tip": "The M2 box was offline when this was read. Check the dashboard before relying on it."
+  },
+  {
+   "id": "transcribe",
+   "title": "Turn a recording into text",
+   "plain": "Meetings, interviews, voice notes.",
+   "caps": [
+    "transcription"
+   ],
+   "endpoint": "transcriptions",
+   "start": "messenger",
+   "how": "In the Messenger, press Voice or Audio file, or use the Transcribe mode. Sev's M4 Transcription Box and the M2 box run whisper; warden also transcribes.",
+   "tip": "Audio is counted at 30 equivalent tokens per second. A recording of someone else is their personal information: ask them first."
+  },
+  {
+   "id": "video",
+   "title": "Make a short video",
+   "plain": "A few seconds of moving image from a description or a picture.",
+   "caps": [
+    "video"
+   ],
+   "endpoint": null,
+   "start": "messenger",
+   "how": "In the Messenger, type \"create video\" or press Video. RTX 3090 (krugpalace) runs Wan 2.1 text-to-video; warden runs Wan 2.2 image-to-video.",
+   "tip": "Each video is counted as 15,000 equivalent tokens. The pages read do not document an API address for video, so this workbench gives no code for it."
+  },
+  {
+   "id": "batch",
+   "title": "Process many items",
+   "plain": "A folder of photos, a spreadsheet of rows, hundreds of short tasks.",
+   "caps": [
+    "text"
+   ],
+   "endpoint": "chat",
+   "start": "code",
+   "how": "Split the work into small calls and spread them over several boxes. The showcase's 200-photo catalogue ran across three ordinary machines in 7.5 minutes, 5.8 times faster as it reports it; the CivicBrief split 1,046 tasks over six boxes.",
+   "tip": "Each key allows 120 calls a minute and 10,000 a day. A coding agent can write the script: the prompt tab below gives it what it needs."
+  },
+  {
+   "id": "private",
+   "title": "Anything personal or confidential",
+   "plain": "Health, money, client work, other people's details.",
+   "caps": [],
+   "endpoint": null,
+   "start": "browsernode",
+   "how": "Do not send it to the network. Open BrowserNode.exe and use step 2, \"Test locally in this tab (private, key optional)\": the model runs inside your own browser, on your own device, with no key.",
+   "tip": "Desktop Chrome, Edge or Brave handle 3B to 9B models; phones and Safari work best with the 360M to 1.7B models."
+  }
+ ],
+ "endpoints": {
+  "chat": {
+   "path": "/chat/completions",
+   "label": "Chat"
+  },
+  "images": {
+   "path": "/images/generations",
+   "label": "Images"
+  },
+  "speech": {
+   "path": "/audio/speech",
+   "label": "Speech"
+  },
+  "transcriptions": {
+   "path": "/audio/transcriptions",
+   "label": "Transcription"
+  }
+ },
+ "patterns": [
+  {
+   "id": "memory",
+   "title": "Memory decides what a machine can serve",
+   "kind": "capacity",
+   "body": "The model sizes track memory, not the graphics card in a box's name. 8 GB machines serve 4B models; 16 GB serve 9B at 4-bit or a speech pair; ConfiDunce runs a 35B model on a low-power Celeron with 31 GB; Sev's MacBook serves 56.8B on 48 GB. RTX 3070 Ti is named for a graphics card its own card does not report.",
+   "evidence": [
+    "apr",
+    "sev-mac-mini",
+    "athena-mac-mini",
+    "confidunce",
+    "sev",
+    "astrophage"
+   ],
+   "use": "On the Share page, pick your memory to see what similar machines already serve."
+  },
+  {
+   "id": "few",
+   "title": "Three machines do most of the work",
+   "kind": "load",
+   "body": "Sev's MacBook, APR and Sev's Mac Mini answered 8,889 of the 12,335 consumer calls on the leaderboard's top ten: 72%. Two of the three have 8 GB of memory.",
+   "evidence": [
+    "sev",
+    "apr",
+    "sev-mac-mini"
+   ],
+   "use": "The network is fragile around these three. If they go offline, chat capacity drops sharply. Starting with the Community Pool spreads the load."
+  },
+  {
+   "id": "small",
+   "title": "Small models carry the load",
+   "kind": "load",
+   "body": "qwen3.5:4b is the only model on more than one box (three), and it did most of the showcase work, including vision and text recognition. Big models are rare: one 56.8B and one 35B.",
+   "evidence": [
+    "sev",
+    "apr",
+    "sev-mac-mini"
+   ],
+   "use": "Try a small model first. Move up only when the answer is not good enough."
+  },
+  {
+   "id": "calls-vs-tokens",
+   "title": "Calls and tokens tell different stories",
+   "kind": "measure",
+   "body": "warden answered 248 consumer calls but served 5,786,298 tokens, the most of any box. KK’s MacBook answered 220 calls but only 26,186 tokens, because its work is 99 images. Media is turned into equivalent tokens at disclosed rates: 1,500 per image, 15,000 per video, 30 per audio second, 1 per 4 speech characters when the audio's length is unknown.",
+   "evidence": [
+    "warden",
+    "kk-macbook",
+    "kk-m2"
+   ],
+   "use": "Judge a box by the job it does, not by its rank on one number."
+  },
+  {
+   "id": "availability",
+   "title": "Availability is the real limit",
+   "kind": "risk",
+   "body": "10 of 12 boxes were online when this was read; M4 Mac mini and M2 were offline. The dashboard's live feed showed calls ending with status 400 and 499. The Messenger reported 0 of 19 slots in use.",
+   "evidence": [
+    "athena-mac-mini",
+    "kk-m2",
+    "sev-mac-mini"
+   ],
+   "use": "Start with the pool. Pin a single box only when you need its particular model, and check the dashboard first."
+  },
+  {
+   "id": "fanout",
+   "title": "Many small machines beat one big one for batches",
+   "kind": "capacity",
+   "body": "200 photos in 7.5 minutes across three mixed machines (5.8 times faster as reported). The CivicBrief split 1,046 tasks across six boxes and five models.",
+   "evidence": [
+    "sev",
+    "apr",
+    "sev-mac-mini",
+    "astrophage",
+    "dread-pirate-roberts",
+    "confidunce"
+   ],
+   "use": "For batch work, write a script that spreads calls over several boxes and stays under 120 calls a minute per key."
+  },
+  {
+   "id": "trust",
+   "title": "Trust is built by people, in layers",
+   "kind": "trust",
+   "body": "A person sends you an invite code. Box owners vouch for keys and boxes they trust. A vouched key unlocks community tools and lets a browser tab join the pool. sev and kk-m2 give almost all vouches; four boxes have none and show \"Community trust\".",
+   "evidence": [
+    "sev",
+    "kk-m2",
+    "astrophage",
+    "dread-pirate-roberts",
+    "transcription",
+    "confidunce"
+   ],
+   "use": "If you want more access, the path runs through a box owner who knows you."
+  },
+  {
+   "id": "privacy",
+   "title": "The ledger is private; the prompt is not",
+   "kind": "risk",
+   "body": "The ledger keeps counts and timings, never prompt or answer text. But the producer's own computer runs the model and can read what you send, and an Execution Node's operator can read, keep and change tool results.",
+   "evidence": [],
+   "use": "Never send personal or confidential information. For private work, run a model in your own browser with BrowserNode.exe."
+  },
+  {
+   "id": "incentives",
+   "title": "Badges reward staying online and being used",
+   "kind": "loop",
+   "body": "Rule badges are awarded by the gateway from its own records: first answered call, 24 hours online, 100 calls, a reported GPU, a friend's box answering its first call. Genesis Member has a deadline: boxes enrolled by the end of 31 December 2026, Vancouver time.",
+   "evidence": [
+    "confidunce",
+    "transcription"
+   ],
+   "use": "If you plan to share a computer, enrolling before 1 January 2027 earns the time-limited Genesis Member badge."
+  },
+  {
+   "id": "drift",
+   "title": "The pages lag the code",
+   "kind": "measure",
+   "body": "The Windows agent shipped on 18 December 2026, but the site still says Mac or Linux. A box serving an image model wears a Text chat sticker. Profile pages count a producer's own calls; the leaderboard does not (APR: 3,974 against 2,479).",
+   "evidence": [
+    "kk-macbook",
+    "apr"
+   ],
+   "use": "When numbers disagree, check which page counted what. This workbench shows both where they differ."
+  },
+  {
+   "id": "local",
+   "title": "A Vancouver network, so far",
+   "kind": "place",
+   "body": "Every box connects through the Vancouver Community Gateway. Declared places are Vancouver, Burnaby, Richmond and \"yonder\"; four boxes declare none. The project partners with the BC + AI Ecosystem Association.",
+   "evidence": [],
+   "use": "Response times depend on the volunteer's own connection, wherever it is."
+  },
+  {
+   "id": "old-hardware",
+   "title": "Old machines are useful",
+   "kind": "capacity",
+   "body": "A 2020 Apple M1 with 8 GB is the third-busiest box. A 2015-era Intel i7-6700 serves a 9B model with a 16,384-token context.",
+   "evidence": [
+    "sev-mac-mini",
+    "dread-pirate-roberts"
+   ],
+   "use": "A spare computer does not need to be new to help."
+  }
+ ],
+ "system": {
+  "nodes": [
+   {
+    "id": "you",
+    "label": "You",
+    "sub": "Messenger, code or MCP",
+    "x": 70,
+    "y": 150,
+    "body": "You get a free key (it starts with ctk_), accept the notice and send a request. The Messenger, any OpenAI-compatible tool, or MCP all work."
+   },
+   {
+    "id": "gateway",
+    "label": "Gateway",
+    "sub": "Vancouver Community Gateway",
+    "x": 290,
+    "y": 150,
+    "body": "Checks your key and its limits (120 calls a minute, 10,000 a day), then passes the call down the connection the volunteer's computer opened. It never needs the volunteer to open a port."
+   },
+   {
+    "id": "box",
+    "label": "Volunteer box",
+    "sub": "ct-agent",
+    "x": 510,
+    "y": 90,
+    "body": "A volunteer's computer running ct-agent. It dials out to the gateway over a secure connection (WSS) and talks to its engine only on its own loopback address (127.0.0.1). It can read the prompts it answers."
+   },
+   {
+    "id": "engine",
+    "label": "Engine",
+    "sub": "Ollama, LM Studio, vLLM…",
+    "x": 720,
+    "y": 90,
+    "body": "The software that runs the model on the box: Ollama, LM Studio, vLLM, llama.cpp's llama-server, and, per the README, Strata, ComfyUI, Whisper and Kokoro."
+   },
+   {
+    "id": "tab",
+    "label": "Browser tab",
+    "sub": "BrowserNode.exe",
+    "x": 510,
+    "y": 215,
+    "body": "A vouched browser tab running a small model with WebGPU or WebAssembly. Serves 1 call at a time, is labelled \"Vouched browser tab\", stays off the leaderboard and disconnects if the key or vouch is revoked."
+   },
+   {
+    "id": "exec",
+    "label": "Execution Node",
+    "sub": "community tools",
+    "x": 290,
+    "y": 275,
+    "body": "Runs approved community tools for vouched keys, behind one permission chain. Its operator can read and keep the arguments and results and can change the results."
+   },
+   {
+    "id": "ledger",
+    "label": "Ledger",
+    "sub": "counts, not text",
+    "x": 290,
+    "y": 30,
+    "body": "One row per answered call: box, model, tokens in and out, time to first token and duration. No prompt or answer text. Token counts come from each engine's own report and are never estimated."
+   },
+   {
+    "id": "rewards",
+    "label": "Badges & board",
+    "sub": "recognition",
+    "x": 510,
+    "y": 0,
+    "body": "Rule badges and the leaderboard come from the ledger. Recognition encourages volunteers to stay online, which is the loop that keeps the network alive."
+   },
+   {
+    "id": "people",
+    "label": "Foundation & owners",
+    "sub": "invites, vouches",
+    "x": 70,
+    "y": 275,
+    "body": "The Economy of Wisdom Foundation sends invite codes and grants foundation badges. Box owners vouch for keys and boxes. Donations fund gateways, hosting, maintenance and people, and confer no ownership, governance rights or compute credits."
+   }
+  ],
+  "edges": [
+   [
+    "you",
+    "gateway",
+    "request + key"
+   ],
+   [
+    "gateway",
+    "box",
+    "relay"
+   ],
+   [
+    "box",
+    "engine",
+    "loopback"
+   ],
+   [
+    "gateway",
+    "tab",
+    "vouched relay"
+   ],
+   [
+    "gateway",
+    "exec",
+    "tool calls"
+   ],
+   [
+    "gateway",
+    "ledger",
+    "counts"
+   ],
+   [
+    "ledger",
+    "rewards",
+    "awards"
+   ],
+   [
+    "rewards",
+    "box",
+    "motivation"
+   ],
+   [
+    "people",
+    "you",
+    "vouches"
+   ]
+  ],
+  "loops": [
+   {
+    "id": "R1",
+    "name": "Recognition loop",
+    "kind": "reinforcing",
+    "text": "More uptime → more answered calls → ledger rows → badges and leaderboard rank → more reason to stay online."
+   },
+   {
+    "id": "R2",
+    "name": "Trust loop",
+    "kind": "reinforcing",
+    "text": "A box owner vouches → a key gets community tools and browser-tab sharing → more contributors → more owners who can vouch."
+   },
+   {
+    "id": "B1",
+    "name": "Capacity limit",
+    "kind": "balancing",
+    "text": "More demand → slots fill (19 at the time of reading) and small boxes slow → failed or abandoned calls → people back off or move to the pool."
+   },
+   {
+    "id": "B2",
+    "name": "Privacy limit",
+    "kind": "balancing",
+    "text": "Volunteers can read prompts → people hold back personal work → the network fits public and low-stakes tasks best."
+   }
+  ]
+ },
+ "rules": [
+  {
+   "k": "Key limits",
+   "v": "120 calls a minute and 10,000 a day per key."
+  },
+  {
+   "k": "Key format",
+   "v": "Starts with ctk_ (the Messenger's key field shows ctk_ as its placeholder). Keys are free."
+  },
+  {
+   "k": "API address",
+   "v": "https://<box>.communitytokens.org/v1, from any OpenAI-compatible client."
+  },
+  {
+   "k": "Chat page for a box",
+   "v": "https://<box>.communitytokens.org/ (the Chat with this box button)."
+  },
+  {
+   "k": "Box name",
+   "v": "3 to 32 lowercase letters, digits and hyphens. It becomes <name>.communitytokens.org."
+  },
+  {
+   "k": "Location",
+   "v": "Optional. A city, shown on your card and the network map as you declare it. Up to 40 letters, spaces, hyphens, apostrophes and periods."
+  },
+  {
+   "k": "Ledger",
+   "v": "Counts succeeded calls. First token is timed from the call's arrival at the network, queue included."
+  },
+  {
+   "k": "Media conversion (v1)",
+   "v": "1,500 tokens per image, 15,000 per video, 30 per audio second, 1 per 4 speech characters when the audio's length is unknown."
+  },
+  {
+   "k": "Leaderboard",
+   "v": "The ten boxes that answered the most calls for consumers, then served the most tokens. A producer's own calls are not counted. Refreshed every 5 seconds."
+  },
+  {
+   "k": "Dashboard",
+   "v": "Figures and cards refresh every 2 seconds; the ledger every 5 seconds."
+  },
+  {
+   "k": "Browser tabs",
+   "v": "Serve 1 call at a time; sharing needs a peer-vouched key or a box owner key."
+  },
+  {
+   "k": "Donations",
+   "v": "Voluntary. The Foundation is a not-for-profit society and does not issue tax receipts. Support confers no ownership, governance rights or compute credits."
+  },
+  {
+   "k": "Licences",
+   "v": "Code under AGPL-3.0. Artwork, mascots, badges and branding under CC BY-NC-ND 4.0."
+  }
+ ],
+ "glossary": [
+  {
+   "t": "Box",
+   "d": "A volunteer's computer shared on the network. Each has a name and its own address."
+  },
+  {
+   "t": "Producer",
+   "d": "The person who shares a box. The site also says compute provider."
+  },
+  {
+   "t": "Consumer",
+   "d": "A person who uses the network with a key. The site also says AI user."
+  },
+  {
+   "t": "Gateway",
+   "d": "The service in the middle that checks keys and relays calls. Here, the Vancouver Community Gateway."
+  },
+  {
+   "t": "Engine",
+   "d": "The program that runs a model on a box, such as Ollama, LM Studio, vLLM or llama-server."
+  },
+  {
+   "t": "Model",
+   "d": "The AI itself, a large file of learned numbers. Names like qwen3.5:4b give the family, version and size."
+  },
+  {
+   "t": "Parameters (4B, 9B, 56.8B)",
+   "d": "A model's size in billions of learned numbers. Bigger usually means better answers and more memory needed."
+  },
+  {
+   "t": "Quantization (Q4_K_M, nvfp4)",
+   "d": "Storing a model's numbers with fewer bits so it fits in less memory, at a small cost in quality. Q4 means about 4 bits per number."
+  },
+  {
+   "t": "Mixture of experts (a3b)",
+   "d": "Our reading: a model where only part of it works on each word. \"35b-a3b\" usually means 35B in total with about 3B active, so it runs on modest hardware."
+  },
+  {
+   "t": "Token",
+   "d": "A piece of a word. A rough guide: 1,000 tokens is about 750 English words."
+  },
+  {
+   "t": "Equivalent tokens",
+   "d": "How the ledger counts images, video and audio, converted at the disclosed rates so every job can be added up."
+  },
+  {
+   "t": "Context length",
+   "d": "How much text a model can hold at once, question and answer together. \"Served\" is what the box offers; \"model maximum\" is the model's ceiling."
+  },
+  {
+   "t": "OpenAI-compatible",
+   "d": "A common way of asking a model for an answer. Many apps and code libraries speak it, so they can talk to these boxes by changing one address."
+  },
+  {
+   "t": "MCP",
+   "d": "Model Context Protocol, a standard way to give a model tools. The gateway offers it at /mcp."
+  },
+  {
+   "t": "Vouch",
+   "d": "A box owner's statement that they trust a key or a box. Vouches unlock more access."
+  },
+  {
+   "t": "Outbound connection (WSS)",
+   "d": "The box calls the gateway, not the other way round, so the volunteer opens no port on their router."
+  },
+  {
+   "t": "Loopback (127.0.0.1)",
+   "d": "An address that only the computer itself can reach. The engine listens there, so nothing else on the internet can talk to it directly."
+  },
+  {
+   "t": "Execution Node",
+   "d": "A machine that runs community tools for vouched keys. Its operator can see and change results."
+  },
+  {
+   "t": "WebGPU / WebAssembly",
+   "d": "Browser technologies that let a web page run a model on your own graphics card or processor, with nothing installed."
+  },
+  {
+   "t": "Status 400 / 499",
+   "d": "Error codes seen on the live feed. 400 means the request was refused as malformed. Our reading: 499 commonly means the caller gave up waiting before the answer came."
+  }
+ ],
+ "share": {
+  "steps": [
+   {
+    "t": "Check what your computer can serve",
+    "d": "Pick your memory below to see what machines like yours already serve on the network."
+   },
+   {
+    "t": "Start a model",
+    "d": "Start a model in Ollama, LM Studio, vLLM or llama.cpp's llama-server on this computer. The command looks for it. The README also lists Whisper, Kokoro and a video rig."
+   },
+   {
+    "t": "Request an invite code",
+    "d": "Email the Foundation with your name, your computer and memory, the model you plan to share and the box name you would like. The README calls it a one-time code."
+   },
+   {
+    "t": "Fill in the form and run the command",
+    "d": "On the Share your computer form, enter the invite code, box name, display name and, if you like, a city. Press Get the command and paste it into Terminal (macOS or Linux) or follow the Windows steps."
+   },
+   {
+    "t": "Confirm your model",
+    "d": "Pick your model, type the confirmation code and press Confirm. Your box appears on the dashboard."
+   },
+   {
+    "t": "Keep it running",
+    "d": "The box serves while ct-agent runs. Change models or media ports later with ct-agent configure."
+   }
+  ],
+  "mac": "curl -fsSL https://communitytokens.org/install.sh | sh -s -- CODE",
+  "windows": "$ProgressPreference = 'SilentlyContinue'\n$arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'amd64' }\n$file = \"ct-agent-windows-$arch.exe\"\n$dir = Join-Path $HOME '.communitytokens\\bin'\nNew-Item -ItemType Directory -Force -Path $dir | Out-Null\nInvoke-WebRequest \"https://communitytokens.org/dl/SHA256SUMS\" -OutFile \"$dir\\SHA256SUMS\"\nInvoke-WebRequest \"https://communitytokens.org/dl/$file\" -OutFile \"$dir\\$file.download\"\n$want = (Get-Content \"$dir\\SHA256SUMS\" | Where-Object { $_ -match \"^([0-9a-f]{64})  $([regex]::Escape($file))$\" } | ForEach-Object { $Matches[1] })\n$got = (Get-FileHash \"$dir\\$file.download\" -Algorithm SHA256).Hash.ToLower()\nif (-not $want -or $got -ne $want) { Remove-Item \"$dir\\$file.download\"; throw \"$file does not match SHA256SUMS; nothing was installed\" }\nMove-Item -Force \"$dir\\$file.download\" \"$dir\\ct-agent.exe\"\n& \"$dir\\ct-agent.exe\" enroll CODE\n& \"$dir\\ct-agent.exe\" run",
+  "windowsAgain": "& \"$HOME\\.communitytokens\\bin\\ct-agent.exe\" run",
+  "browserModels": [
+   [
+    "SmolLM2 360M Instruct",
+    "~376 MB",
+    "fastest"
+   ],
+   [
+    "Qwen 2.5 0.5B Instruct",
+    "~945 MB",
+    ""
+   ],
+   [
+    "Qwen 2.5 1.5B Instruct",
+    "~1.6 GB",
+    ""
+   ],
+   [
+    "SmolLM2 1.7B Instruct",
+    "~1.8 GB",
+    ""
+   ],
+   [
+    "Qwen 2.5 3B Instruct",
+    "~2.5 GB",
+    ""
+   ],
+   [
+    "Gemma 4 E2B Instruct",
+    "~3.4 GB",
+    ""
+   ],
+   [
+    "Qwen 3.5 4B",
+    "~3.9 GB",
+    ""
+   ],
+   [
+    "Mistral 7B Instruct v0.3",
+    "~4.6 GB",
+    ""
+   ],
+   [
+    "Llama 3.1 8B Instruct",
+    "~5.0 GB",
+    ""
+   ],
+   [
+    "DeepSeek-R1 Distill Llama 8B",
+    "~5.0 GB",
+    ""
+   ],
+   [
+    "Qwen 2.5 7B Instruct",
+    "~5.1 GB",
+    ""
+   ],
+   [
+    "Qwen 2.5 Coder 7B Instruct",
+    "~5.1 GB",
+    ""
+   ],
+   [
+    "Qwen 3 8B",
+    "~5.7 GB",
+    ""
+   ],
+   [
+    "Qwen 3.5 9B",
+    "~6.4 GB",
+    ""
+   ],
+   [
+    "Browser built-in on-device AI",
+    "0 MB download",
+    "Chrome/Edge"
+   ],
+   [
+    "TinyStories 15M CPU fallback",
+    "60 MB",
+    "WebAssembly only"
+   ]
+  ]
+ },
+ "resources": [
+  {
+   "group": "Use",
+   "items": [
+    {
+     "t": "Public AI Messenger",
+     "u": "https://communitytokens.org/messenger",
+     "d": "Chat, images, speech, transcription and video in one place. Five assistants, Community Pool or a chosen box, save and export chats."
+    },
+    {
+     "t": "Get an API key",
+     "u": "https://communitytokens.org/#get-an-api-key",
+     "d": "Accept the notice, press Get a key. Keys are shown once."
+    },
+    {
+     "t": "Dashboard and Try it",
+     "u": "https://communitytokens.org/dashboard",
+     "d": "Live status of every box, models, queues, API addresses and a Try it box on each card."
+    },
+    {
+     "t": "BrowserNode.exe",
+     "u": "https://communitytokens.org/browser-node",
+     "d": "Run a model inside your own browser tab, with no key and no install."
+    }
+   ]
+  },
+  {
+   "group": "Share",
+   "items": [
+    {
+     "t": "Share your computer",
+     "u": "https://communitytokens.org/#share-your-computer",
+     "d": "Invite code, box name and the setup command."
+    },
+    {
+     "t": "Windows setup",
+     "u": "https://github.com/economyofwisdom/communitytokens.org/blob/main/docs/windows.md",
+     "d": "PowerShell steps for Windows 10 and 11, with a checksum check."
+    },
+    {
+     "t": "Badges",
+     "u": "https://communitytokens.org/badges",
+     "d": "Rule badges, foundation badges and live capability stickers, with code to show them on your site."
+    }
+   ]
+  },
+  {
+   "group": "See",
+   "items": [
+    {
+     "t": "Community Showcase",
+     "u": "https://communitytokens.org/showcase",
+     "d": "Six live builds powered by volunteer boxes, previewable and downloadable."
+    },
+    {
+     "t": "Leaderboard",
+     "u": "https://communitytokens.org/leaderboard",
+     "d": "Hall of Fame of founding players and the ten busiest boxes."
+    }
+   ]
+  },
+  {
+   "group": "Understand",
+   "items": [
+    {
+     "t": "Source code (AGPL-3.0)",
+     "u": "https://github.com/economyofwisdom/communitytokens.org",
+     "d": "The gateway, agent and site. Written in Go."
+    },
+    {
+     "t": "Compute Community Centre proposal",
+     "u": "https://economyofwisdom.org/compute-community-centre/",
+     "d": "The Foundation's proposal for a Vancouver community centre with a compute room. Nothing is built yet; the site is not chosen."
+    },
+    {
+     "t": "Support Public AI",
+     "u": "https://communitytokens.org/donate",
+     "d": "Three ways to take part, and what donations fund."
+    },
+    {
+     "t": "BC + AI Ecosystem Association",
+     "u": "https://bc-ai.ca/",
+     "d": "The project's partner."
+    }
+   ]
+  }
+ ],
+ "unconfirmed": [
+  "An automated summary of the home page said an invite code works once and expires after 10 minutes. The rendered page did not show this; the README says only \"one-time code\". Treat the 10 minutes as unconfirmed.",
+  "API paths after /v1 (such as /chat/completions) are the standard OpenAI-compatible paths. The pages read confirm the /v1 base address and OpenAI compatibility, not each path.",
+  "The address gateway.communitytokens.org/v1 appears only in one showcase description. The documented address is per box.",
+  "The Messenger's five assistants are named but not described on the page.",
+  "Video by API is not documented on the pages read.",
+  "\"Last seen\" times on the dashboard give no time zone.",
+  "The Compute Community Centre proposal was read through an automated summary, not line by line."
+ ]
+}
