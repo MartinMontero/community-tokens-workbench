@@ -222,10 +222,10 @@ textarea { min-height: 110px; resize: vertical; }
 .mcard header { display: flex; justify-content: space-between; align-items: start; gap: var(--s2); }
 .mcard h3 { margin: 0; }
 .mcard .id { font-size: 0.85rem; color: var(--text-2); }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--s2); margin: 0; }
 .facts div { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s2) var(--s3); min-width: 0; }
 .facts dt { font-size: 0.72rem; color: var(--text-2); font-weight: 600; }
-.facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; font-size: 0.95rem; }
+.facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: break-word; font-size: 0.95rem; }
 .mcard .model { font-size: 0.9rem; }
 .mcard footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .mcard footer .btn { padding: 0 var(--s4); }
@@ -240,6 +240,16 @@ th { font-size: 0.8rem; color: var(--text-2); font-weight: 700; }
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .tablewrap table { min-width: 560px; }
 .tablewrap table.cmp { min-width: 0; table-layout: fixed; }
+.tablewrap table.stack td.name { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 599.98px) {
+  .tablewrap table.stack { min-width: 0; }
+  .tablewrap table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tablewrap table.stack tbody, .tablewrap table.stack tr, .tablewrap table.stack td { display: block; }
+  .tablewrap table.stack tr { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+  .tablewrap table.stack td { border: 0; padding: 2px 0; }
+  .tablewrap table.stack td:not(.name)::before { content: attr(data-label) ": "; color: var(--text-2); font-weight: 600; }
+  .tablewrap table.stack td.name { font-weight: 700; white-space: normal; overflow-wrap: break-word; }
+}
 .tablewrap table.cmp th:first-child { width: 30%; }
 @media (max-width: 599.98px) {
   .tablewrap table.cmp { font-size: 0.86rem; }
@@ -247,7 +257,7 @@ th { font-size: 0.8rem; color: var(--text-2); font-weight: 700; }
   .tablewrap table.cmp tr { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
   .tablewrap table.cmp th, .tablewrap table.cmp td { padding: var(--s2); border-bottom: 0; overflow-wrap: break-word; }
   .tablewrap table.cmp thead th:first-child { display: none; }
-  .tablewrap table.cmp tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
+  .tablewrap table.cmp tbody th, .tablewrap table.cmp tbody th:first-child { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
 }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -331,8 +341,10 @@ pre.code { margin: 0; background: var(--code-bg); color: var(--code-text); borde
 @media (max-width: 599.98px) { .mapwide { display: none; } .mapnarrow { display: block; } }
 .maplist { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s2); }
 .mapitem { display: grid; gap: 2px; width: 100%; min-height: 44px; text-align: left; padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
-.mapitem[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--on-accent-soft); }
-.mapitem[aria-pressed="true"] .muted { color: inherit; }
+.mapitem[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--on-accent-soft); }
+.mapitem[aria-expanded="true"] .muted { color: inherit; }
+.mapbody { padding: var(--s3) var(--s4) var(--s2); }
+.mapbody p { margin: 0; }
 .sysmap .edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
 .sysmap .elbl { fill: var(--text-2); font: 500 11px var(--font); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .sysmap .node rect { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }

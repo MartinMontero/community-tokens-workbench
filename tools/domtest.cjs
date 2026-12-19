@@ -182,7 +182,12 @@ async function axe(label) {
   await nav("#/learn");
   expect(d.querySelectorAll(".maplist .mapitem").length === 9, "learn: phone list of the map has 9 parts");
   d.querySelectorAll(".maplist .mapitem")[1].click(); await tick();
-  expect(d.querySelectorAll(".maplist .mapitem")[1].getAttribute("aria-pressed") === "true", "learn: tapping a part in the phone list shows it");
+  const mi = d.querySelectorAll(".maplist .mapitem")[1], mb = d.getElementById(mi.getAttribute("aria-controls"));
+  expect(mi.getAttribute("aria-expanded") === "true" && mb && !mb.hidden && mi.parentElement.contains(mb), "learn: tapping a part in the phone list opens its explanation right under it");
+  mi.click(); await tick(); expect(mb.hidden && mi.getAttribute("aria-expanded") === "false", "learn: tapping it again closes it");
+  await nav("#/machines");
+  expect(d.querySelector("table.stack") && [...d.querySelectorAll("table.stack td")].every(td => td.dataset.label), "machines: models table cells carry labels for the phone layout");
+  expect(css.includes(".facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: break-word;") && css.includes(".tablewrap table.cmp tbody th:first-child { grid-column: 1 / -1; width: auto;"), "css: chip names and compare labels do not break inside words");
   expect(/\.g3 \{ grid-template-columns: repeat\(auto-fit/.test(css) && css.includes(".card > .btn { white-space: nowrap; }"), "css: three cards share a row and card buttons stay on one line");
   expect(css.includes("grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr))") && !/table\.cmp[^}]*overflow-wrap: anywhere/.test(css), "css: phone compare table stacks labels and does not break inside words");
   expect(css.includes(".tray .btnrow { flex-wrap: nowrap;"), "css: compare bar buttons stay on one row");

@@ -401,10 +401,10 @@
     return h("section", {},
       h("h2", {}, "Models on the network"),
       h("p", { class: "muted" }, `${D.models.length} distinct models. Only one runs on more than one machine.`),
-      h("div", { class: "tablewrap" }, h("table", {},
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Model"), h("th", { scope: "col" }, "Kind"), h("th", { scope: "col" }, "On"), h("th", { scope: "col" }, "Worth knowing"))),
-        h("tbody", {}, D.models.map(m => h("tr", {}, h("td", { class: "mono" }, m.name), h("td", {}, kindLabel[m.kind]),
-          h("td", {}, m.boxes.map((id, i) => [i ? ", " : "", h("a", { href: `#/machines?box=${id}` }, boxById(id).name)])), h("td", {}, m.note)))))));
+      h("div", { class: "tablewrap" }, h("table", { class: "stack", role: "table" },
+        h("thead", { role: "rowgroup" }, h("tr", { role: "row" }, ["Model", "Kind", "On", "Worth knowing"].map(t => h("th", { scope: "col", role: "columnheader" }, t)))),
+        h("tbody", { role: "rowgroup" }, D.models.map(m => h("tr", { role: "row" }, h("td", { class: "mono name", role: "cell", "data-label": "Model" }, m.name), h("td", { role: "cell", "data-label": "Kind" }, kindLabel[m.kind]),
+          h("td", { role: "cell", "data-label": "On" }, m.boxes.map((id, i) => [i ? ", " : "", h("a", { href: `#/machines?box=${id}` }, boxById(id).name)])), h("td", { role: "cell", "data-label": "Worth knowing" }, m.note)))))));
   }
   function howToRead() {
     return h("section", { class: "callout" },
@@ -825,10 +825,16 @@
     });
     const outs = id => S.edges.filter(e => e[0] === id).map(([, b, l]) => `${l} → ${N[b].label}`);
     const listHost = h("ul", { class: "maplist", role: "list" }, S.nodes.map(n => {
-      const b = h("button", { type: "button", class: "mapitem", "aria-pressed": "false" }, h("b", {}, n.label), h("span", { class: "small muted" }, n.sub),
+      const body = h("div", { class: "mapbody", id: "mapbody-" + n.id, hidden: true }, h("p", {}, n.body));
+      const b = h("button", { type: "button", class: "mapitem", "aria-expanded": "false", "aria-controls": body.id }, h("b", {}, n.label), h("span", { class: "small muted" }, n.sub),
         outs(n.id).length ? h("span", { class: "small" }, outs(n.id).join(" · ")) : null);
-      b.addEventListener("click", () => { $$(".mapitem", listHost).forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); detail.replaceChildren(h("p", {}, h("b", {}, n.label + ". "), n.body)); });
-      return h("li", {}, b);
+      b.addEventListener("click", () => {
+        const open = b.getAttribute("aria-expanded") !== "true";
+        $$(".mapitem", listHost).forEach(x => x.setAttribute("aria-expanded", "false")); $$(".mapbody", listHost).forEach(x => { x.hidden = true; });
+        b.setAttribute("aria-expanded", String(open)); body.hidden = !open;
+        if (open) detail.replaceChildren(h("p", {}, h("b", {}, n.label + ". "), n.body));
+      });
+      return h("li", {}, b, body);
     }));
     S.nodes.forEach(n => {
       const g = s("g", { class: "node", role: "button", tabindex: "0", "aria-pressed": "false", "aria-label": `${n.label}: ${n.sub}` });
@@ -839,7 +845,7 @@
     });
     return sec("system", "The system as a map",
       h("p", { class: "muted" }, "Who does what, and what flows between them. Arrows show the direction of each flow."),
-      h("div", { class: "card mapwide", style: "overflow-x:auto" }, h("div", { style: "min-width:760px" }, svg)), h("div", { class: "mapnarrow" }, h("p", { class: "small muted" }, "Each part, with the arrows that leave it."), listHost), detail,
+      h("div", { class: "card mapwide", style: "overflow-x:auto" }, h("div", { style: "min-width:760px" }, svg)), h("div", { class: "mapnarrow" }, h("p", { class: "small muted" }, "Each part, with the arrows that leave it. Tap a part to read what it does."), listHost), h("div", { class: "mapwide" }, detail),
       h("h3", { style: "margin-top:24px" }, "The loops that keep it going, or hold it back"),
       h("div", { class: "loops" }, S.loops.map(l => h("div", { class: "card tight loop" }, h("b", {}, `${l.id} · ${l.name}`), h("span", { class: "small muted" }, l.kind === "reinforcing" ? "Reinforcing: grows on itself" : "Balancing: limits growth"), h("p", { class: "small", style: "margin:8px 0 0" }, l.text)))),
       h("p", { class: "small muted", style: "margin-top:12px" }, inferred(), " The loops are this guide's systems reading of the parts described on the source pages."),
