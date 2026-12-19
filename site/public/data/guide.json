@@ -304,7 +304,7 @@
     "id": "you",
     "label": "You",
     "sub": "Messenger, code or MCP",
-    "x": 70,
+    "x": 0,
     "y": 150,
     "body": "You get a free key (it starts with ctk_), accept the notice and send a request. The Messenger, any OpenAI-compatible tool, or MCP all work."
    },
@@ -312,7 +312,7 @@
     "id": "gateway",
     "label": "Gateway",
     "sub": "Vancouver Community Gateway",
-    "x": 290,
+    "x": 300,
     "y": 150,
     "body": "Checks your key and its limits (120 calls a minute, 10,000 a day), then passes the call down the connection the volunteer's computer opened. It never needs the volunteer to open a port."
    },
@@ -320,7 +320,7 @@
     "id": "box",
     "label": "Volunteer box",
     "sub": "ct-agent",
-    "x": 510,
+    "x": 600,
     "y": 90,
     "body": "A volunteer's computer running ct-agent. It dials out to the gateway over a secure connection (WSS) and talks to its engine only on its own loopback address (127.0.0.1). It can read the prompts it answers."
    },
@@ -328,7 +328,7 @@
     "id": "engine",
     "label": "Engine",
     "sub": "Ollama, LM Studio, vLLM…",
-    "x": 720,
+    "x": 900,
     "y": 90,
     "body": "The software that runs the model on the box: Ollama, LM Studio, vLLM, llama.cpp's llama-server, and, per the README, Strata, ComfyUI, Whisper and Kokoro."
    },
@@ -336,7 +336,7 @@
     "id": "tab",
     "label": "Browser tab",
     "sub": "BrowserNode.exe",
-    "x": 510,
+    "x": 600,
     "y": 215,
     "body": "A vouched browser tab running a small model with WebGPU or WebAssembly. Serves 1 call at a time, is labelled \"Vouched browser tab\", stays off the leaderboard and disconnects if the key or vouch is revoked."
    },
@@ -344,7 +344,7 @@
     "id": "exec",
     "label": "Execution Node",
     "sub": "community tools",
-    "x": 290,
+    "x": 300,
     "y": 275,
     "body": "Runs approved community tools for vouched keys, behind one permission chain. Its operator can read and keep the arguments and results and can change the results."
    },
@@ -352,7 +352,7 @@
     "id": "ledger",
     "label": "Ledger",
     "sub": "counts, not text",
-    "x": 290,
+    "x": 300,
     "y": 30,
     "body": "One row per answered call: box, model, tokens in and out, time to first token and duration. No prompt or answer text. Token counts come from each engine's own report and are never estimated."
    },
@@ -360,7 +360,7 @@
     "id": "rewards",
     "label": "Badges & board",
     "sub": "recognition",
-    "x": 510,
+    "x": 600,
     "y": 0,
     "body": "Rule badges and the leaderboard come from the ledger. Recognition encourages volunteers to stay online, which is the loop that keeps the network alive."
    },
@@ -368,7 +368,7 @@
     "id": "people",
     "label": "Foundation & owners",
     "sub": "invites, vouches",
-    "x": 70,
+    "x": 0,
     "y": 275,
     "body": "The Economy of Wisdom Foundation sends invite codes and grants foundation badges. Box owners vouch for keys and boxes. Donations fund gateways, hosting, maintenance and people, and confer no ownership, governance rights or compute credits."
    }
@@ -587,7 +587,7 @@
   "steps": [
    {
     "t": "Check what your computer can serve",
-    "d": "Pick your memory below to see what machines like yours already serve on the network."
+    "d": "Use the memory picker above to see what machines like yours already serve on the network."
    },
    {
     "t": "Start a model",

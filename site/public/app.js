@@ -105,6 +105,20 @@
   const VIEWS = { start: renderStart, machines: renderMachines, workbench: renderWorkbench, share: renderShare, learn: renderLearn };
   const TITLES = { start: "Start", machines: "Machines", workbench: "Workbench", share: "Share your computer", learn: "Learn" };
   let lastView = null, pendingFocus = null;
+  // Keep the focused element clear of the sticky top bar, section bar, compare bar and bottom navigation.
+  function keepFocusClear(e) {
+    const el = e.target;
+    if (!(el instanceof Element) || el.closest("#sheet, .appbar, .nav, .tray, .subnav, .skip") || el.id === "main") return;
+    requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect(); if (!r.height) return;
+      let top = 0, bottom = innerHeight;
+      for (const b of $$(".appbar, .subnav")) { const q = b.getBoundingClientRect(); if (q.height && q.top <= 1 + top) top = Math.max(top, q.bottom); }
+      for (const b of $$(".nav, .tray")) { if (b.hidden) continue; const q = b.getBoundingClientRect(); if (q.height && q.width > innerWidth / 2 && q.bottom >= innerHeight - 120) bottom = Math.min(bottom, q.top); }
+      const pad = 12;
+      if (r.top < top + pad) window.scrollBy(0, r.top - top - pad);
+      else if (r.bottom > bottom - pad) window.scrollBy(0, Math.min(r.bottom - bottom + pad, r.top - top - pad));
+    });
+  }
   function route() {
     let { view, q } = parse();
     if (!VIEWS[view]) view = "start";
@@ -184,8 +198,8 @@
       { id: "box", t: "Volunteer box", sub: "opens no port", ico: "M8 10h20v14H8zM14 28h8M18 24v4", body: "The volunteer's computer runs ct-agent. It dialled out to the gateway, so it opens no port. It can read the prompt it answers." },
       { id: "eng", t: "Engine + model", sub: "on loopback only", ico: "M18 8l9 5v10l-9 5-9-5V13z", body: "The engine (Ollama, LM Studio, vLLM, llama-server and others) runs the model on the box's own loopback address. The answer travels back the same way." }
     ];
-    const W = narrow ? 340 : 760, H = narrow ? 470 : 250, bw = 150, bh = 64;
-    const pos = stops.map((_, i) => narrow ? { x: 95, y: 20 + i * 112 } : { x: 10 + i * 200, y: 96 });
+    const W = narrow ? 340 : 810, H = narrow ? 470 : 250, bw = narrow ? 176 : 180, bh = 64;
+    const pos = stops.map((_, i) => narrow ? { x: 82, y: 20 + i * 112 } : { x: 6 + i * 206, y: 96 });
     const svg = s("svg", { class: "flow", viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "How one request travels: you, the gateway, the volunteer's box, and the engine. Each stop is a button." });
     const d = narrow
       ? stops.slice(1).map((_, i) => `M${pos[i].x + bw / 2} ${pos[i].y + bh} V${pos[i + 1].y}`).join(" ")
@@ -202,10 +216,10 @@
     if (!narrow) {
       svg.append(s("path", { class: "back", d: `M${pos[3].x + bw / 2} ${pos[3].y + bh + 8} V${pos[3].y + bh + 40} H${pos[0].x + bw / 2} V${pos[0].y + bh + 8}` }),
         s("text", { class: "lbl", x: W / 2, y: pos[0].y + bh + 56, "text-anchor": "middle" }, "The answer comes back along the same path"),
-        s("rect", { x: pos[1].x + 15, y: 8, width: 120, height: 40, rx: 10, fill: "none", stroke: "currentColor", "stroke-dasharray": "4 4", class: "back" }),
-        s("text", { class: "lbl", x: pos[1].x + 75, y: 25, "text-anchor": "middle" }, "Ledger"),
-        s("text", { class: "lbl", x: pos[1].x + 75, y: 40, "text-anchor": "middle" }, "counts, never text"),
-        s("path", { class: "back", d: `M${pos[1].x + 75} ${48} V${pos[1].y}` }));
+        s("rect", { x: pos[1].x + bw / 2 - 60, y: 8, width: 120, height: 40, rx: 10, fill: "none", stroke: "currentColor", "stroke-dasharray": "4 4", class: "back" }),
+        s("text", { class: "lbl", x: pos[1].x + bw / 2, y: 25, "text-anchor": "middle" }, "Ledger"),
+        s("text", { class: "lbl", x: pos[1].x + bw / 2, y: 40, "text-anchor": "middle" }, "counts, never text"),
+        s("path", { class: "back", d: `M${pos[1].x + bw / 2} ${48} V${pos[1].y}` }));
     }
     stops.forEach((st, i) => {
       const p = pos[i];
@@ -304,7 +318,7 @@
   function openSheet(title, body, onClose) {
     const d = $("#sheet");
     $("#sheet-title").textContent = title;
-    $("#sheet-body").replaceChildren(...[].concat(body));
+    const sb = $("#sheet-body"); sb.replaceChildren(); append(sb, [body]);
     d.onclose = onClose || null;
     if (!d.open) d.showModal();
     $("#sheet-body").scrollTop = 0; d.scrollTop = 0;
@@ -376,7 +390,7 @@
       ["Hours online", b => `${b.hours} h`], ["Vouched by", b => String(b.vouchedBy.length)], ["Founding Hero", b => `#${b.hero}`]
     ];
     openSheet("Compare machines", [
-      h("div", { class: "tablewrap" }, h("table", {},
+      h("div", { class: "tablewrap" }, h("table", { class: "cmp" },
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Property")), boxes.map(b => h("th", { scope: "col" }, b.name)))),
         h("tbody", {}, rows.map(([k, f]) => h("tr", {}, h("th", { scope: "row" }, k), boxes.map(b => h("td", {}, f(b)))))))),
       h("p", { class: "small muted" }, `As read on ${D.read.label}.`)]);
@@ -795,7 +809,7 @@
   function systemSec() {
     const S = G.system;
     const detail = h("div", { class: "callout", "aria-live": "polite" }, h("p", {}, "Choose a part of the map to read what it does."));
-    const W = 880, H = 340, bw = 150, bh = 54;
+    const W = 1100, H = 340, bw = 196, bh = 54;
     const svg = s("svg", { class: "sysmap", viewBox: `-10 -10 ${W + 20} ${H + 10}`, role: "group", "aria-label": "System map of Community Tokens. Each part is a button." });
     const defs = s("defs", {}); const mk = s("marker", { id: "arr", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); mk.append(s("path", { d: "M0 0 10 5 0 10z" })); defs.append(mk); svg.append(defs);
     const N = Object.fromEntries(S.nodes.map(n => [n.id, n]));
@@ -807,7 +821,7 @@
     }
     S.edges.forEach(([a, b, l]) => {
       const A = N[a], B = N[b]; const [x1, y1] = edgePt(A, B), [x2, y2] = edgePt(B, A);
-      svg.append(s("line", { class: "edge", x1, y1, x2, y2, "marker-end": "url(#arr)" }), s("text", { class: "elbl", x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 5, "text-anchor": "middle" }, l));
+      const vert = Math.abs(x2 - x1) < Math.abs(y2 - y1); svg.append(s("line", { class: "edge", x1, y1, x2, y2, "marker-end": "url(#arr)" }), s("text", { class: "elbl", x: (x1 + x2) / 2 + (vert ? 8 : 0), y: (y1 + y2) / 2 + (vert ? 4 : -7), "text-anchor": vert ? "start" : "middle" }, l));
     });
     S.nodes.forEach(n => {
       const g = s("g", { class: "node", role: "button", tabindex: "0", "aria-pressed": "false", "aria-label": `${n.label}: ${n.sub}` });
@@ -818,7 +832,7 @@
     });
     return sec("system", "The system as a map",
       h("p", { class: "muted" }, "Who does what, and what flows between them. Arrows show the direction of each flow."),
-      h("div", { class: "card", style: "overflow-x:auto" }, h("div", { style: "min-width:560px" }, svg)), detail,
+      h("div", { class: "card", style: "overflow-x:auto" }, h("div", { style: "min-width:760px" }, svg)), detail,
       h("h3", { style: "margin-top:24px" }, "The loops that keep it going, or hold it back"),
       h("div", { class: "loops" }, S.loops.map(l => h("div", { class: "card tight loop" }, h("b", {}, `${l.id} · ${l.name}`), h("span", { class: "small muted" }, l.kind === "reinforcing" ? "Reinforcing: grows on itself" : "Balancing: limits growth"), h("p", { class: "small", style: "margin:8px 0 0" }, l.text)))),
       h("p", { class: "small muted", style: "margin-top:12px" }, inferred(), " The loops are this guide's systems reading of the parts described on the source pages."),
@@ -896,6 +910,8 @@
       return;
     }
     $("#readlabel").textContent = D.read.label;
+    $(".skip").addEventListener("click", e => { e.preventDefault(); const m = $("#main"); m.focus({ preventScroll: true }); m.scrollIntoView({ block: "start" }); });
+    document.addEventListener("focusin", keepFocusClear);
     window.addEventListener("hashchange", route);
     route();
   }

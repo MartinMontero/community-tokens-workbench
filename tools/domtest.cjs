@@ -71,6 +71,19 @@ async function axe(label) {
   d.querySelector("#sheet").close(); await tick();
   expect(!w.location.hash.includes("box="), "machines: closing the sheet clears the deep link");
   expect(d.querySelectorAll("table").length >= 1, "machines: models table");
+  // Regression checks for the faults found in the live visual check of 19 Dec 2026
+  const nullBoxes = [];
+  for (const id of [...d.querySelectorAll("#m-grid .mcard")].map(c => c.querySelector("h3").textContent)) {
+    const btn = d.querySelector(`[aria-label="Details for ${id}"]`); if (!btn) continue;
+    btn.click(); await tick();
+    const walker = d.createTreeWalker(d.querySelector("#sheet-body"), w.NodeFilter.SHOW_TEXT); let n, bad = false;
+    while ((n = walker.nextNode())) if (/\b(null|undefined|NaN)\b/.test(n.textContent)) bad = true;
+    if (bad) nullBoxes.push(id);
+    d.querySelector("#sheet").close(); await tick();
+  }
+  expect(nullBoxes.length === 0, `machines: no "null", "undefined" or "NaN" in any details sheet${nullBoxes.length ? " (found in " + nullBoxes.join(", ") + ")" : ""}`);
+  [...d.querySelectorAll(".tray button")].find(b => b.textContent === "Clear").click(); await tick();
+  expect(d.querySelector(".tray").hidden, "machines: compare tray hidden with 0 picked");
 
   // Deep link to a machine
   await nav("#/start"); await nav("#/machines?box=kk-m2");
@@ -156,6 +169,14 @@ async function axe(label) {
   const ext = [...d.querySelectorAll('a[target="_blank"]')];
   expect(ext.every(a => a.rel.includes("noopener") && a.href.startsWith("https://")), `links: ${ext.length} external links use https and noopener`);
   expect(errs.length === 0, "no script errors" + (errs.length ? ": " + errs.join(" | ") : ""));
+  await nav("#/learn");
+  const before = w.location.hash; d.querySelector(".skip").click(); await tick();
+  expect(w.location.hash === before && d.activeElement === d.querySelector("#main"), "skip link keeps the page and focuses the main area");
+  await nav("#/share?mem=8");
+  expect(d.querySelector("#share-steps").textContent.includes("memory picker above"), "share: step 1 points to the picker above");
+  const css = fs.readFileSync(path.join(pub, "app.css"), "utf8");
+  expect(/\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(css), "css: hidden attribute always hides");
+  expect(css.includes("html:has(.subnav)") && css.includes("html:has(.tray:not([hidden]))"), "css: scroll room for section bar and compare bar");
   console.log(`\n${fails.length ? fails.length + " FAILED" : "ALL PASSED"}`);
   process.exit(fails.length ? 1 : 0);
 })();
